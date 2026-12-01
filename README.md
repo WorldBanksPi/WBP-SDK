@@ -67,7 +67,7 @@ See **[examples/express-shop.js](./examples/express-shop.js)** for a complete 5-
 
 ## 주요 기능
 - **CommonJS(`require`) + ESM(`import`) 동시 지원** 및 **TypeScript 타입 정의 내장 (`src/index.d.ts`)**
-- **가맹점 결제 세션 생성 (`sdk.payments.createCheckout`)**: 결제 URL·QR 발급 → 고객이 WorldBanksPi에서 지문 한 번으로 결제 완료
+- **가맹점 결제 세션 생성 (`sdk.payments.createCheckout`)**: 결제 URL·QR 발급 → 자동 입력된 WorldBanksPi 결제 화면에서 간편한 지갑 승인으로 결제 완료
 - **웹훅 서명 검증 (`WbpSdk.verifyWebhookSignature`)**: `HMAC-SHA256` 상수 시간 비교로 위조 요청 원천 차단
 - **이중 출금 방지 (`sdk.transactions.send`)**: `idempotencyKey`로 네트워크 재전송 시 중복 송금 차단
 - **Pi + WBP 통합 잔액 조회 (`sdk.wallets.getBalances`)**: Pi·WBP 잔액과 온체인 지갑 활성화 여부를 한 번에 조회
