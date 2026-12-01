@@ -1,3 +1,4 @@
+// File: src/index.js (WBP-SDK v1.0.0)
 // 파일명: src/index.js (WBP-SDK v1.0.0)
 
 const crypto = require('crypto');
@@ -14,7 +15,7 @@ const CHECKOUT_ID_REGEX = /^chk_[a-f0-9]{16,32}$/;
 
 function assertValidPiAddress(piAddress) {
     if (typeof piAddress !== 'string' || !PI_PUBLIC_KEY_REGEX.test(piAddress.trim())) {
-        throw new Error('유효한 파이/스텔라 공개 지갑 주소(G로 시작하는 56자리)를 입력해야 합니다.');
+        throw new Error('A valid Pi/Stellar public wallet address (56 characters starting with G) is required.');
     }
     return piAddress.trim();
 }
@@ -24,10 +25,11 @@ function sleep(ms) {
 }
 
 /**
+ * Verifies the authenticity of an incoming WorldBanksPi webhook (X-WBP-Signature) on your merchant server.
  * 가맹점 서버에서 WorldBanksPi 웹훅(X-WBP-Signature)의 위조 여부를 검증합니다.
- * @param {string|Buffer} rawBody - 원문 HTTP 요청 본문 문자열
- * @param {string} signatureHeader - 요청 헤더 'x-wbp-signature' ('sha256=...')
- * @param {string} webhookSecret - 가맹점 웹훅 시크릿 (또는 파트너 API 키)
+ * @param {string|Buffer} rawBody - Raw HTTP request body string or Buffer / 원문 HTTP 요청 본문 문자열 또는 Buffer
+ * @param {string} signatureHeader - Request header 'x-wbp-signature' ('sha256=...') / 요청 헤더 'x-wbp-signature' ('sha256=...')
+ * @param {string} webhookSecret - Merchant webhook secret (or partner API key) / 가맹점 웹훅 시크릿 (또는 파트너 API 키)
  * @returns {boolean}
  */
 function verifyWebhookSignature(rawBody, signatureHeader, webhookSecret) {
@@ -44,25 +46,26 @@ function verifyWebhookSignature(rawBody, signatureHeader, webhookSecret) {
 }
 
 /**
+ * Official SDK class for integrating with the WorldBanksPi platform (v1.0.0).
  * WorldBanksPi 플랫폼과 연동하기 위한 공식 SDK 클래스입니다 (v1.0.0).
  */
 class WbpSdk {
     /**
      * @param {object} config
-     * @param {string} config.apiKey - 파트너 고유 API 키
+     * @param {string} config.apiKey - Partner unique API key / 파트너 고유 API 키
      * @param {('sandbox'|'production')} [config.environment='production']
-     * @param {string} [config.baseUrl] - 커스텀 API URL (선택)
-     * @param {number} [config.timeout=15000] - 요청 타임아웃(ms)
-     * @param {number} [config.maxRetries=2] - GET 조회 요청 일시 오류 시 자동 재시도 횟수
+     * @param {string} [config.baseUrl] - Custom API base URL (optional) / 커스텀 API URL (선택)
+     * @param {number} [config.timeout=15000] - Request timeout in ms / 요청 타임아웃(ms)
+     * @param {number} [config.maxRetries=2] - Max automatic retries for transient GET errors / GET 조회 요청 일시 오류 시 자동 재시도 횟수
      */
     constructor(config) {
         if (!config || !config.apiKey || typeof config.apiKey !== 'string') {
-            throw new Error('API 키는 SDK를 초기화하는 데 필수 항목입니다.');
+            throw new Error('An API key is required to initialize the WbpSdk.');
         }
 
         const env = config.environment || 'production';
         if (!ENVIRONMENTS[env]) {
-            throw new Error(`유효하지 않은 environment 값입니다: '${env}'. 'sandbox' 또는 'production'을 사용하세요.`);
+            throw new Error(`Invalid environment value: '${env}'. Use 'sandbox' or 'production'.`);
         }
 
         this.apiKey = config.apiKey.trim();
@@ -84,6 +87,7 @@ class WbpSdk {
 
         this.wallets = {
             /**
+             * Retrieves the WBP balance for a specific user.
              * 특정 사용자의 WBP 단일 잔액을 조회합니다.
              */
             getBalance: async (piAddress) => {
@@ -92,6 +96,7 @@ class WbpSdk {
             },
 
             /**
+             * Retrieves both Pi and WBP balances and on-chain wallet activation status for a specific user.
              * 특정 사용자의 Pi 및 WBP 통합 잔액과 지갑 개통 여부를 조회합니다.
              */
             getBalances: async (piAddress) => {
@@ -102,17 +107,19 @@ class WbpSdk {
 
         this.transactions = {
             /**
+             * Sends WBP tokens to a user (App-to-User).
+             * Supplying idempotencyKey prevents double-spends on network retries.
              * 사용자에게 WBP 토큰을 전송합니다 (App-to-User).
              * idempotencyKey를 넘기면 네트워크 재전송 시 이중 출금을 완벽히 방지합니다.
              */
             send: async (params) => {
                 if (!params || typeof params !== 'object') {
-                    throw new Error('전송 파라미터 객체가 필요합니다.');
+                    throw new Error('Transaction parameters object is required.');
                 }
                 const targetAddr = assertValidPiAddress(params.recipientPublicKey || params.recipient);
                 const numericAmount = Number(params.amount);
                 if (!isFinite(numericAmount) || numericAmount <= 0) {
-                    throw new Error('유효한 전송 수량(0보다 큰 숫자)을 입력해야 합니다.');
+                    throw new Error('A valid transfer amount (number greater than 0) is required.');
                 }
 
                 const headers = {};
@@ -136,19 +143,20 @@ class WbpSdk {
 
         this.payments = {
             /**
+             * Creates an external merchant checkout session and returns a hosted payment URL & QR data.
              * 외부 가맹점 결제 세션(Checkout)을 생성하고 결제 페이지 링크/QR 데이터를 발급합니다.
              */
             createCheckout: async (params) => {
                 if (!params || typeof params !== 'object') {
-                    throw new Error('Checkout 파라미터 객체가 필요합니다.');
+                    throw new Error('Checkout parameters object is required.');
                 }
                 const assetType = String(params.assetType || 'wbp').toLowerCase();
                 if (assetType !== 'pi' && assetType !== 'wbp') {
-                    throw new Error("assetType은 'pi' 또는 'wbp'만 지원합니다.");
+                    throw new Error("assetType only supports 'pi' or 'wbp'.");
                 }
                 const numericAmount = Number(params.amount);
                 if (!isFinite(numericAmount) || numericAmount <= 0) {
-                    throw new Error('유효한 결제 금액(0보다 큰 숫자)이 필요합니다.');
+                    throw new Error('A valid payment amount (number greater than 0) is required.');
                 }
                 if (params.recipientAddress) {
                     assertValidPiAddress(params.recipientAddress);
@@ -173,21 +181,23 @@ class WbpSdk {
             },
 
             /**
+             * Queries the payment status and TxHash of a merchant checkout session (chk_...).
              * 가맹점 Checkout 세션(chk_...)의 결제 상태 및 TxHash를 조회합니다.
              */
             getCheckout: async (checkoutId) => {
                 if (typeof checkoutId !== 'string' || !CHECKOUT_ID_REGEX.test(checkoutId.trim())) {
-                    throw new Error('유효한 checkoutId(chk_...)를 입력해야 합니다.');
+                    throw new Error('A valid checkoutId (chk_...) is required.');
                 }
                 return this._getWithRetry(`/payments/checkout/${checkoutId.trim()}`, { isSandbox: this.isSandbox });
             },
 
             /**
+             * Verifies the status and on-chain TxHash of a non-custodial WBP payment (wbp_...).
              * 비수탁형 WBP 페이먼트 결제 건(wbp_...)의 상태 및 온체인 TxHash를 검증합니다.
              */
             get: async (paymentId) => {
                 if (typeof paymentId !== 'string' || !PAYMENT_ID_REGEX.test(paymentId.trim())) {
-                    throw new Error('유효한 WBP paymentId(wbp_...)를 입력해야 합니다.');
+                    throw new Error('A valid WBP paymentId (wbp_...) is required.');
                 }
                 return this._getWithRetry(`/payments/${paymentId.trim()}`, { isSandbox: this.isSandbox });
             }
@@ -202,6 +212,7 @@ class WbpSdk {
     }
 
     /**
+     * Automatically retries GET requests on transient network/5xx errors.
      * 조회(GET) 요청에 대해 일시적 네트워크/5xx 오류 시 자동 재시도합니다.
      * @private
      */
@@ -225,24 +236,25 @@ class WbpSdk {
     }
 
     /**
+     * Normalizes API errors into a standardized Error instance.
      * API 에러를 표준화된 형식으로 처리합니다.
      * @private
      */
     _handleError(error) {
         if (error && error.response && error.response.data) {
-            const msg = error.response.data.message || `API 요청 실패 (HTTP ${error.response.status})`;
+            const msg = error.response.data.message || `API request failed (HTTP ${error.response.status})`;
             const err = new Error(msg);
             err.statusCode = error.response.status;
             err.responseData = error.response.data;
             return err;
         }
         if (error && error.code === 'ECONNABORTED') {
-            return new Error('서버 응답 시간이 초과되었습니다. 잠시 후 다시 시도해주세요.');
+            return new Error('Request timed out. Please try again shortly.');
         }
         if (error && error.request) {
-            return new Error('서버에 연결할 수 없습니다. 네트워크 연결을 확인해주세요.');
+            return new Error('Unable to connect to the server. Please check your network connection.');
         }
-        return new Error(`요청 처리 중 예기치 못한 오류가 발생했습니다: ${error ? error.message : 'Unknown error'}`);
+        return new Error(`An unexpected error occurred while processing the request: ${error ? error.message : 'Unknown error'}`);
     }
 }
 

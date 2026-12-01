@@ -32,8 +32,9 @@ const sdk = new WbpSdk({
     apiKey: process.env.WBP_API_KEY,
     environment: 'sandbox' // Use 'sandbox' for testing, 'production' for live
 });
+```
 
-----------------------
+------------------------------
 
 
 # 2. 시작하기
@@ -69,5 +70,6 @@ const sdk = new WbpSdk({
     apiKey: process.env.WBP_API_KEY,
     environment: 'sandbox' // 개발 및 테스트 시에는 'sandbox', 실제 서비스에서는 'production' 사용
 });
+```
 
-----------------------
+------------------------------

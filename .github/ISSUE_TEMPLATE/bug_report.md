@@ -1,11 +1,10 @@
-------------------------------
+---
 name: Bug Report
 about: Create a report to help us improve the WBP SDK
 title: "[BUG] "
 labels: bug, needs-triage
 assignees: ''
-
-------------------------------
+---
 
 ### Describe the bug
 A clear and concise description of what the bug is.
@@ -25,7 +24,7 @@ If applicable, add screenshots to help explain your problem.
 ### Environment (please complete the following information):
  - OS: [e.g. Ubuntu 22.04, Windows 11]
  - Node.js Version: [e.g. v18.17.1]
- - WBP SDK Version: [e.g. 0.1.0]
+ - WBP SDK Version: [e.g. 1.0.0]
 
 ### Additional context
 Add any other context about the problem here.
@@ -51,7 +50,7 @@ Add any other context about the problem here.
 ### 실행 환경 (아래 정보를 기입해주세요):
  - 운영체제: [예: Ubuntu 22.04, Windows 11]
  - Node.js 버전: [예: v18.17.1]
- - WBP SDK 버전: [예: 0.1.0]
+ - WBP SDK 버전: [예: 1.0.0]
 
 ### 추가 정보
 문제에 대한 다른 추가적인 정보가 있다면 여기에 작성해주세요.

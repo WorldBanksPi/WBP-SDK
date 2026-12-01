@@ -1,4 +1,30 @@
 WBP-SDK/
+├── .github/                      # GitHub automation & issue templates
+│   └── ISSUE_TEMPLATE/
+│       └── bug_report.md
+├── docs/                         # Developer portal & online documentation source files
+│   ├── 01-introduction.md
+│   ├── 02-getting-started.md
+│   ├── 03-api-reference.md
+│   └── examples.md
+├── examples/                     # Ready-to-run merchant integration examples
+│   └── express-shop.js
+├── src/                          # SDK source code & type definitions
+│   ├── index.d.ts                # TypeScript type definitions
+│   ├── index.js                  # Main CommonJS entry (WbpSdk class)
+│   └── index.mjs                 # ESM entry wrapper
+├── .gitignore                    # Files ignored by Git (node_modules, etc.)
+├── .npmignore                    # Files excluded from NPM package publish
+├── LICENSE                       # MIT License
+├── package.json                  # Project metadata & dependencies
+├── PROJECT_WBP-sdk All_Directory # Full directory structure overview
+├── README.md                     # Repository overview & quick start guide
+└── test.js                       # Local SDK connection test script
+
+------------------------------
+
+
+WBP-SDK/
 ├── .github/                      # (선택) 깃허브 이슈 템플릿 등 자동화 파일
 │   └── ISSUE_TEMPLATE/
 │       └── bug_report.md
@@ -7,9 +33,18 @@ WBP-SDK/
 │   ├── 02-getting-started.md
 │   ├── 03-api-reference.md
 │   └── examples.md
-├── src/                          # SDK의 실제 소스 코드
-│   └── index.js                  # (예: WbpSdk 클래스가 정의된 메인 파일)
+├── examples/                     # 바로 실행 가능한 가맹점 연동 예제
+│   └── express-shop.js
+├── src/                          # SDK의 실제 소스 코드 및 타입 정의
+│   ├── index.d.ts                # TypeScript 타입 정의 파일
+│   ├── index.js                  # 메인 CommonJS 진입점 (WbpSdk 클래스 정의)
+│   └── index.mjs                 # ESM(import) 진입점 래퍼
 ├── .gitignore                    # Git이 추적하지 않을 파일 목록 (node_modules 등)
+├── .npmignore                    # NPM 배포 시 제외할 파일 목록
+├── LICENSE                       # MIT 라이선스
 ├── package.json                  # 프로젝트 정보 및 의존성 관리 파일
-├── PROJECT_WBP-sdk All_Directory # WBP-sdk 의 전체 Directory
-└── README.md                     # 저장소의 얼굴! 가장 중요한 첫 설명서
+├── PROJECT_WBP-sdk All_Directory # WBP-SDK 전체 디렉토리 구조 안내
+├── README.md                     # 저장소의 얼굴! 가장 중요한 첫 설명서
+└── test.js                       # 로컬 SDK 연결 테스트 스크립트
+
+------------------------------
